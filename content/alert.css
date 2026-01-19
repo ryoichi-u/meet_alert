@@ -1,0 +1,165 @@
+/* Google Meet Alert - アラート表示スタイル */
+
+/* 警告枠のベーススタイル */
+.meet-alert-border {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999999;
+  box-sizing: border-box;
+  transition: border-color 0.5s ease-in-out;
+}
+
+/* 5分前アラート（黄色） */
+.meet-alert-border.alert-5min {
+  border: 8px solid #FFC107;
+  animation: pulse-yellow 2s infinite;
+}
+
+/* 2分前アラート（赤色） */
+.meet-alert-border.alert-2min {
+  border: 12px solid #F44336;
+  animation: pulse-red 1s infinite;
+}
+
+/* 黄色の点滅アニメーション */
+@keyframes pulse-yellow {
+  0%, 100% {
+    border-color: #FFC107;
+    opacity: 1;
+  }
+  50% {
+    border-color: #FFD54F;
+    opacity: 0.7;
+  }
+}
+
+/* 赤色の点滅アニメーション（より速く） */
+@keyframes pulse-red {
+  0%, 100% {
+    border-color: #F44336;
+    opacity: 1;
+  }
+  50% {
+    border-color: #EF5350;
+    opacity: 0.8;
+  }
+}
+
+/* メッセージボックス */
+.meet-alert-message {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 1000000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: slideIn 0.3s ease-out;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* メッセージのスライドインアニメーション */
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* 5分前メッセージ */
+.meet-alert-message.warning-5min {
+  background-color: #FFF3CD;
+  color: #856404;
+  border-left: 4px solid #FFC107;
+}
+
+/* 2分前メッセージ */
+.meet-alert-message.warning-2min {
+  background-color: #F8D7DA;
+  color: #721C24;
+  border-left: 4px solid #F44336;
+}
+
+/* 終了メッセージ */
+.meet-alert-message.time-up {
+  background-color: #D32F2F;
+  color: #FFFFFF;
+  border-left: 4px solid #B71C1C;
+}
+
+/* アイコン */
+.meet-alert-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+/* メッセージテキスト */
+.meet-alert-text {
+  flex-grow: 1;
+}
+
+/* 閉じるボタン */
+.meet-alert-close {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+}
+
+.meet-alert-close:hover {
+  opacity: 1;
+}
+
+/* タイマー表示 */
+.meet-alert-timer {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #FFFFFF;
+  border-radius: 24px;
+  font-family: 'Google Sans', 'Roboto', monospace;
+  font-size: 18px;
+  font-weight: 500;
+  z-index: 1000000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+/* タイマー警告状態 */
+.meet-alert-timer.warning {
+  background-color: #FFC107;
+  color: #000000;
+}
+
+.meet-alert-timer.danger {
+  background-color: #F44336;
+  color: #FFFFFF;
+}
+

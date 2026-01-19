@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Meet Alert</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>⏰ Google Meet Alert</h1>
+    </div>
+    
+    <!-- 認証状態 -->
+    <div id="authSection" class="section">
+      <div id="authStatus" class="status-card">
+        <div class="status-indicator">
+          <span id="authStatusIcon" class="status-icon">🔒</span>
+          <span id="authStatusText">認証状態を確認中...</span>
+        </div>
+        <button id="authButton" class="btn btn-primary" style="display: none;">
+          Googleアカウントで認証
+        </button>
+      </div>
+    </div>
+    
+    <!-- 会議情報 -->
+    <div id="meetingSection" class="section" style="display: none;">
+      <h2>📅 会議情報</h2>
+      <div id="meetingInfo" class="info-card">
+        <div class="info-row">
+          <span class="label">状態:</span>
+          <span id="meetingStatus" class="value">検索中...</span>
+        </div>
+        <div id="eventDetails" style="display: none;">
+          <div class="info-row">
+            <span class="label">会議名:</span>
+            <span id="eventTitle" class="value"></span>
+          </div>
+          <div class="info-row">
+            <span class="label">終了時刻:</span>
+            <span id="eventEndTime" class="value"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 手動設定 -->
+    <div id="manualSection" class="section">
+      <h2>⚙️ 手動設定</h2>
+      <div class="manual-form">
+        <p class="form-description">
+          カレンダーに予定がない場合や、自動取得できない場合は手動で設定できます。
+        </p>
+        
+        <div class="form-group">
+          <label for="endTimeInput">終了時刻を指定:</label>
+          <input 
+            type="time" 
+            id="endTimeInput" 
+            class="input-time"
+            placeholder="例: 14:30"
+          >
+        </div>
+        
+        <div class="form-group">
+          <label>または、残り時間を指定:</label>
+          <div class="duration-buttons">
+            <button class="btn btn-secondary btn-duration" data-minutes="15">15分</button>
+            <button class="btn btn-secondary btn-duration" data-minutes="30">30分</button>
+            <button class="btn btn-secondary btn-duration" data-minutes="60">60分</button>
+          </div>
+        </div>
+        
+        <button id="setManualTimeBtn" class="btn btn-primary btn-block">
+          タイマーを開始
+        </button>
+      </div>
+    </div>
+    
+    <!-- アクティブタイマー -->
+    <div id="activeTimerSection" class="section" style="display: none;">
+      <h2>⏱️ アクティブなタイマー</h2>
+      <div class="timer-card">
+        <div class="timer-display">
+          <span id="remainingTime" class="time-value">--:--</span>
+        </div>
+        <div class="timer-info">
+          <span id="timerEndTime" class="timer-end"></span>
+        </div>
+        <button id="stopTimerBtn" class="btn btn-danger btn-block">
+          タイマーを停止
+        </button>
+      </div>
+    </div>
+    
+    <!-- フッター -->
+    <div class="footer">
+      <p class="footer-text">
+        残り5分で黄色、2分で赤色のアラートが表示されます
+      </p>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
+
